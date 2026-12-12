@@ -1,14 +1,16 @@
 
 {
-  "name": "silencieux-banchecker",
+  "name": "silencieux-check",
   "version": "1.0.0",
-  "description": "SILENCIEUX WhatsApp Checker",
+  "description": "SILENCIEUX CHECK",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
     "express": "^4.21.2",
-    "libphonenumber-js": "^1.11.20"
+    "libphonenumber-js": "^1.11.20",
+    "baron-baileys-v2": "github:7ucg/baron-baileys-v2"
   }
 }
+
