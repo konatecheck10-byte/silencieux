@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BanChecker WhatsApp</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: #1e293b;
+    padding: 28px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+h1 {
+    color: #25D366;
+}
+
+p {
+    color: #cbd5e1;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 9px;
+    border: none;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #25D366;
+    color: #102018;
+    font-weight: bold;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 9px;
+    display: none;
+    line-height: 1.6;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>BanChecker</h1>
+
+<p>Vérificateur de numéro WhatsApp</p>
+
+<p>Entrez un numéro avec son indicatif international.</p>
+
+<input
+type="tel"
+id="phone"
+placeholder="Exemple : +2250700000000"
+>
+
+<button onclick="verifier()">Vérifier le numéro</button>
+
+<div id="result"></div>
+
+<div class="footer">
+BanChecker WhatsApp © 2026
+</div>
+
+</div>
+
+<script>
+function verifier() {
+
+    const phone = document.getElementById("phone").value.trim();
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    const numero = phone.replace(/[\s()-]/g, "");
+
+    if (!/^\+[1-9]\d{7,14}$/.test(numero)) {
+        result.style.background = "#7f1d1d";
+        result.innerHTML = "❌ Numéro invalide.<br>Ajoutez l'indicatif du pays.";
+        return;
+    }
+
+    result.style.background = "#78350f";
+
+    result.innerHTML =
+    "⚠️ <strong>STATUT INCONNU</strong><br><br>" +
+    "Le numéro est au bon format, mais son statut WhatsApp " +
+    "ne peut pas être confirmé automatiquement.<br><br>" +
+    "Une confirmation fiable du bannissement est nécessaire.";
+}
+</script>
+
+</body>
+</html>
