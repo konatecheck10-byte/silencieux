@@ -1,0 +1,49 @@
+
+async function verifier() {
+    const phone = document.getElementById("phone").value.trim();
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+    result.style.background = "#78350f";
+    result.innerHTML = "⏳ Vérification en cours...";
+
+    const numero = phone.replace(/[\s()-]/g, "");
+
+    if (!/^\+[1-9]\d{7,14}$/.test(numero)) {
+        result.style.background = "#7f1d1d";
+        result.innerHTML = "❌ NUMÉRO INVALIDE";
+        return;
+    }
+
+    try {
+        const response = await fetch("/check", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ phone: numero })
+        });
+
+        const data = await response.json();
+
+        if (data.status === "INVALID") {
+            result.innerHTML = "❌ NUMÉRO INVALIDE";
+            result.style.background = "#7f1d1d";
+        } else if (data.status === "BANNED") {
+            result.innerHTML = "🚫 NUMÉRO BANNI";
+            result.style.background = "#7f1d1d";
+        } else if (data.status === "NOT_BANNED") {
+            result.innerHTML = "✅ NUMÉRO NON BANNI";
+            result.style.background = "#166534";
+        } else {
+            result.innerHTML =
+                "⚠️ STATUT INCONNU<br><br>" +
+                "Aucune confirmation fiable du statut WhatsApp.";
+            result.style.background = "#78350f";
+        }
+
+    } catch (error) {
+        result.innerHTML = "❌ Erreur de connexion au serveur.";
+        result.style.background = "#7f1d1d";
+    }
+}
