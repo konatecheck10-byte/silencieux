@@ -4,7 +4,7 @@ const path = require("path");
 const { parsePhoneNumberFromString } = require("libphonenumber-js");
 
 const {
-  connectWhatsApp,
+  connectwhatsApp,
   checkNumber,
   checkIntegrity
 } = require("./whatsapp");
@@ -21,7 +21,7 @@ app.get("/", (req, res) => {
 app.get("/connection", (req, res) => {
   res.json({
     status: "CHECKING",
-    message: "État de la connexion WhatsApp à vérifier."
+    message: "État de la connexion whatsApp à vérifier."
   });
 });
 
@@ -71,8 +71,9 @@ app.listen(PORT, async () => {
   console.log("SILENCIEUX CHECK démarré sur " + PORT);
 
   try {
-    await connectWhatsApp();
+    await connectW
+whatsApp();
   } catch (error) {
-    console.error("Connexion WhatsApp impossible :", error);
+    console.error("Connexion whatsApp impossible :", error);
   }
 });
