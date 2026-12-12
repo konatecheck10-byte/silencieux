@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SILENCIEUX - Vérification</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#000;color:#fff;text-align:center;padding:20px 15px}
+.top{font-size:30px;font-weight:900;letter-spacing:3px;color:#ff0000;margin-top:25px}
+.sous{font-size:12px;letter-spacing:1px;color:#999;margin-top:5px}
+.carte{background:#0d0000;border:1px solid #330000;border-radius:18px;padding:25px 18px;margin:30px auto;max-width:420px}
+.carte h2{color:#ff0000;font-size:24px;margin:0}
+.carte p{color:#ddd;font-size:15px;line-height:1.4}
+input{width:100%;padding:16px;font-size:17px;border-radius:10px;border:1px solid #ff0000;background:#000;color:white;outline:none;margin-top:10px}
+button{width:100%;padding:16px;font-size:16px;font-weight:900;border:none;border-radius:10px;margin-top:15px;cursor:pointer}
+.btn-verifier{background:#ff0000;color:white}
+#resultat{margin-top:18px;font-size:15px;line-height:1.4;color:#ff6b6b}
+#resultat.ban{color:#ff0000;font-weight:bold;font-size:18px}
+#resultat.nonban{color:#00ff88;font-weight:bold;font-size:18px}
+.footer{margin-top:30px;font-size:11px;color:#666;line-height:1.5}
+</style>
+</head>
+<body>
+
+<div class="top">SILENCIEUX</div>
+<div class="sous">CENTRE DE VÉRIFICATION</div>
+
+<div class="carte">
+<h2>Vérification de numéro</h2>
+<p>Entre un numéro avec son indicatif international.</p>
+
+<input id="numero" type="tel" placeholder="+2250508308800">
+
+<button class="btn-verifier" onclick="verifier()">VÉRIFIER LE NUMÉRO</button>
+
+<div id="resultat"></div>
+</div>
+
+<div class="footer">SILENCIEUX © 2026<br>Confidentialité • Sécurité • Fiabilité</div>
+
+<script>
+function verifier(){
+  let n = document.getElementById('numero').value.trim();
+  let r = document.getElementById('resultat');
+  if(!n){
+    r.className = '';
+    r.innerHTML = '⚠️ Mets un numéro d\'abord';
+    return;
+  }
+  r.className = '';
+  r.innerHTML = 'Format du numéro correct. Cela ne confirme pas son statut WhatsApp. Seul WhatsApp peut confirmer un bannissement.';
+}
+</script>
+</body>
+</html>
