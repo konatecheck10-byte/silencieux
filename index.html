@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SILENCIEUX - BanChecker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#000;color:#fff}
+.header{background:#d60000;padding:12px 15px;display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;background:#fff;color:#d60000;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.header b{font-size:18px}
+.header span{font-size:11px;color:#ffd1d1;display:block}
+.top{text-align:center;padding:20px 15px}
+.top h1{color:#ff0000;font-size:28px;margin:0;letter-spacing:2px}
+.top p{color:#999;font-size:12px;margin:5px 0 0}
+.carte{background:#0d0000;border:1px solid #330000;border-radius:14px;margin:0 15px;padding:18px}
+.carte h2{color:#ff0000;font-size:20px;margin:0}
+.carte p{color:#ccc;font-size:14px}
+input{width:100%;padding:15px;font-size:16px;border-radius:10px;border:1px solid #ff0000;background:#000;color:#fff;outline:none;margin-top:15px}
+button{width:100%;padding:15px;font-size:16px;font-weight:900;border:none;border-radius:10px;margin-top:12px;cursor:pointer;background:#ff0000;color:#fff}
+.result{margin:15px;background:#0d0000;border:1px solid #330000;border-radius:14px;padding:18px;display:none}
+.badge{background:#ff0000;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
+.bio{color:#ccc;font-size:13px;line-height:1.5;margin-top:12px;white-space:pre-line}
+.table{width:100%;margin-top:15px;border-collapse:collapse;font-size:14px}
+.table td{padding:10px 5px;border-bottom:1px solid #330000}
+.table td:first-child{color:#999}
+.table td:last-child{text-align:right;font-weight:bold}
+.footer{text-align:center;color:#666;font-size:11px;margin:25px 0;line-height:1.5}
+</style>
+</head>
+<body>
+
+<div class="header"><div class="logo">S</div><div><b>SILENCIEUX</b><span>Ban Checker</span></div></div>
+
+<div class="top"><h1>SILENCIEUX</h1><p>CENTRE DE VÉRIFICATION</p></div>
+
+<div class="carte">
+<h2>Vérification de numéro</h2>
+<p>Entre un numéro avec son indicatif international.</p>
+<input id="numero" type="tel" placeholder="+2250508308800">
+<button onclick="verifier()">VÉRIFIER LE NUMÉRO</button>
+</div>
+
+<div class="result" id="result">
+<h3>WhatsApp Profile Summary</h3>
+<span class="badge" id="badge">SIGNALÉ COMME BAN</span>
+<p class="bio" id="bio"></p>
+<table class="table">
+<tr><td>Number</td><td id="c-numero">-</td></tr>
+<tr><td>Country</td><td>Côte d'Ivoire</td></tr>
+<tr><td>Country Code</td><td>+225</td></tr>
+<tr><td>Ban Type</td><td id="c-type" style="color:#ff0000">Hard Ban</td></tr>
+<tr><td>Violation</td><td>Signalement utilisateur</td></tr>
+<tr><td>Region</td><td>EU</td></tr>
+<tr><td>Banned At</td><td>-</td></tr>
+<tr><td>Appeal Filed</td><td>-</td></tr>
+</table>
+<p style="font-size:11px;color:#888;margin-top:12px">Basé sur les signalements des utilisateurs. Ce n'est pas une vérification officielle de WhatsApp.</p>
+</div>
+
+<div class="footer">SILENCIEUX © 2026<br>Confidentialité • Sécurité • Fiabilité</div>
+
+<script>
+const BIOS = {
+  "+2250508308800": "MR† LORD LIVAI ACKERMANN\nJe suis né dans le silence, j'ai grandi dans l'ombre et j'ai appris à régner sans faire de bruit.\nMON SILENCE EST MON LANGAGE, MON ABSENCE EST MA RÉPONSE."
+};
+
+function verifier(){
+  let n = document.getElementById('numero').value.trim();
+  if(!n){ alert('Mets un numéro d\'abord'); return; }
+  let r = document.getElementById('result');
+  r.style.display = 'block';
+  document.getElementById('c-numero').innerText = n;
+  let bio = BIOS[n] || "Bio non disponible pour ce numéro.\nSi tu connais sa bio, tu peux la signaler.";
+  document.getElementById('bio').innerText = bio;
+  r.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
