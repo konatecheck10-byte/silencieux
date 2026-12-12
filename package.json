@@ -2,12 +2,13 @@
 {
   "name": "silencieux-banchecker",
   "version": "1.0.0",
-  "description": "SILENCIEUX WhatsApp BanChecker",
+  "description": "SILENCIEUX WhatsApp Checker",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "libphonenumber-js": "^1.11.20"
   }
 }
