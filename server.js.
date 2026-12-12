@@ -1,0 +1,31 @@
+
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("SILENCIEUX BanChecker fonctionne !");
+});
+
+app.post("/check", (req, res) => {
+  const { phone } = req.body;
+
+  if (!phone || !/^\+[1-9]\d{7,14}$/.test(phone)) {
+    return res.status(400).json({
+      status: "INVALID"
+    });
+  }
+
+  // Aucun accès officiel au statut de bannissement.
+  // Ne jamais inventer BAN ou NON BAN.
+  res.json({
+    status: "UNKNOWN"
+  });
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log("SILENCIEUX démarré sur le port " + PORT);
+});
